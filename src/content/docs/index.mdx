@@ -1,0 +1,77 @@
+---
+title: KubeRoot
+description: Open-source, cross-platform desktop client for Kubernetes. Fast, multi-cluster and free.
+template: splash
+editUrl: false
+lastUpdated: false
+hero:
+  tagline: An open-source desktop client for Kubernetes. Fast, multi-cluster and free, on macOS, Windows and Linux.
+  actions:
+    - text: Read the docs
+      link: /docs/
+      icon: right-arrow
+    - text: View on GitHub
+      link: https://github.com/bhatnagar-afk-dev/kuberoot
+      icon: github
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="Early development">
+KubeRoot is in early development (pre-v0.1) and not yet ready for daily use. Follow along or
+contribute on GitHub.
+</Aside>
+
+## What KubeRoot does
+
+<CardGrid>
+  <Card title="Finds your clusters" icon="magnifier">
+    Picks up kubeconfig files from every common location, including `$KUBECONFIG`,
+    `~/.kube` and its subfolders, OrbStack, k3s, RKE2 and MicroK8s. No setup required.
+  </Card>
+  <Card title="Works with any provider" icon="puzzle">
+    EKS, GKE, AKS, kind, k3s and more. If a kubeconfig works with `kubectl`, it works in
+    KubeRoot, including exec plugins like `aws` and `gke-gcloud-auth-plugin`.
+  </Card>
+  <Card title="Live resource tables" icon="list-format">
+    Browse built-in resources and CRDs with the same columns as `kubectl get`, updated live
+    from watches. Stays responsive with 5,000+ rows.
+  </Card>
+  <Card title="Describe, YAML, Events, Pods" icon="document">
+    Select any object to see its `kubectl describe` output, read-only YAML, related events,
+    and the pods of a workload or Service.
+  </Card>
+  <Card title="Safe by default" icon="padlock">
+    Never writes to your kubeconfig, never auto-connects on launch, masks Secret values, and
+    keeps credentials out of the UI.
+  </Card>
+  <Card title="Native and small" icon="laptop">
+    A single native binary per platform using the OS webview, built in Go with client-go.
+  </Card>
+</CardGrid>
+
+## Get started
+
+<CardGrid>
+  <LinkCard
+    title="Install KubeRoot"
+    description="Download for macOS, Windows or Linux, or build from source."
+    href="/docs/getting-started/installation/"
+  />
+  <LinkCard
+    title="Quick start"
+    description="Connect your first cluster and browse its resources."
+    href="/docs/getting-started/quick-start/"
+  />
+  <LinkCard
+    title="Contribute"
+    description="Set up a development environment and send your first pull request."
+    href="/docs/contributing/development/"
+  />
+  <LinkCard
+    title="About the project"
+    description="Why KubeRoot exists, the roadmap and how the project is run."
+    href="/about/"
+  />
+</CardGrid>

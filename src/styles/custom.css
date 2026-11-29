@@ -1,0 +1,11 @@
+/* Kubernetes-blue accent, matching the previous landing page. */
+:root {
+  --sl-color-accent-low: #0f1f45;
+  --sl-color-accent: #3d6fe0;
+  --sl-color-accent-high: #c3d3fa;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d6e1fb;
+  --sl-color-accent: #326ce5;
+  --sl-color-accent-high: #142a5c;
+}

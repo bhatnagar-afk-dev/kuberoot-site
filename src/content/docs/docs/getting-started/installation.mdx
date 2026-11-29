@@ -1,0 +1,89 @@
+---
+title: Installation
+description: System requirements and how to install KubeRoot on macOS, Windows and Linux, or build it from source.
+sidebar:
+  order: 1
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## System requirements
+
+| Platform | Requirement |
+|----------|-------------|
+| **macOS** | macOS 12 (Monterey) or later, Apple Silicon or Intel |
+| **Windows** | x64, with the Microsoft Edge WebView2 runtime. The installer downloads it if it's missing. |
+| **Linux** | x64 with GTK 4 and WebKitGTK 6.0: Ubuntu 24.04+, Debian 13+, Fedora 40+ or equivalent. Older distributions are not supported. |
+
+You also need a working kubeconfig. If `kubectl` can reach your cluster, KubeRoot can too.
+
+## Download
+
+<Aside type="note">
+KubeRoot hasn't published its first release yet. The links below start working with the
+first release. Until then, [build from source](#build-from-source).
+</Aside>
+
+Installers are published on the
+[GitHub releases page](https://github.com/bhatnagar-afk-dev/kuberoot/releases), together with
+a `checksums.txt` file.
+
+<Tabs syncKey="os">
+  <TabItem label="macOS">
+    Download
+    [kuberoot-macos-universal.dmg](https://github.com/bhatnagar-afk-dev/kuberoot/releases/latest/download/kuberoot-macos-universal.dmg),
+    open it and drag **KubeRoot** to **Applications**.
+
+    Builds are not code-signed yet. The first time, right-click the app and choose
+    **Open**, then confirm.
+  </TabItem>
+  <TabItem label="Windows">
+    Download and run
+    [kuberoot-windows-amd64.exe](https://github.com/bhatnagar-afk-dev/kuberoot/releases/latest/download/kuberoot-windows-amd64.exe).
+
+    Builds are not code-signed yet. If SmartScreen warns you, choose
+    **More info → Run anyway**.
+  </TabItem>
+  <TabItem label="Linux">
+    Pick the format for your distribution:
+
+    - [AppImage](https://github.com/bhatnagar-afk-dev/kuberoot/releases/latest/download/kuberoot-linux-amd64.AppImage): make it executable (`chmod +x`) and run it.
+    - [.deb](https://github.com/bhatnagar-afk-dev/kuberoot/releases/latest/download/kuberoot-linux-amd64.deb) for Debian and Ubuntu: `sudo apt install ./kuberoot-linux-amd64.deb`
+    - [.rpm](https://github.com/bhatnagar-afk-dev/kuberoot/releases/latest/download/kuberoot-linux-amd64.rpm) for Fedora: `sudo dnf install ./kuberoot-linux-amd64.rpm`
+  </TabItem>
+</Tabs>
+
+### Verify the download
+
+Compare the file's SHA-256 checksum with the matching line in `checksums.txt`:
+
+```sh
+# macOS
+shasum -a 256 kuberoot-macos-universal.dmg
+# Linux
+sha256sum kuberoot-linux-amd64.AppImage
+```
+
+On Windows, run `Get-FileHash kuberoot-windows-amd64.exe` in PowerShell.
+
+## Build from source
+
+You need **Go 1.26+**, **Node.js 20+** and the **Wails v3 CLI**.
+
+```sh
+go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+wails3 doctor   # checks platform dependencies
+```
+
+On Linux, install the GTK and WebKit development packages first, for example on Ubuntu:
+`sudo apt install libgtk-4-dev libwebkitgtk-6.0-dev`.
+
+Then clone and build:
+
+```sh
+git clone https://github.com/bhatnagar-afk-dev/kuberoot.git
+cd kuberoot
+wails3 build    # the app is written to ./bin
+```
+
+Next: [connect your first cluster](/docs/getting-started/quick-start/).

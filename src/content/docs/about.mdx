@@ -1,0 +1,90 @@
+---
+title: About KubeRoot
+description: Why KubeRoot exists, the principles it is built on, the roadmap, and how the project is run.
+editUrl: false
+tableOfContents: false
+lastUpdated: false
+template: splash
+---
+
+KubeRoot is an open-source, cross-platform desktop client for Kubernetes. It is fast,
+multi-cluster, and free, and it runs natively on macOS, Windows and Linux. It is licensed under
+the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+## Why we're building it
+
+People who work with Kubernetes usually have many kubeconfig files and dozens of contexts
+across clouds. Existing tools often fail in confusing ways:
+
+- GUI apps can't find `aws` or `gke-gcloud-auth-plugin` when launched from the Dock or Start
+  menu.
+- Merged kubeconfigs hide duplicate context names, so you can't tell which cluster you're
+  looking at.
+- An unreachable cluster freezes the whole UI.
+
+KubeRoot aims to get this foundation right and build a fast, dependable client on top of it.
+It answers "what is running?", then "why is it failing?", then lets you act on it.
+
+## Principles
+
+- **Provider-agnostic.** No cloud-specific code. Any kubeconfig that works with `kubectl`
+  works in KubeRoot.
+- **Read-only towards your config.** KubeRoot never writes to your kubeconfig files, not even
+  `current-context`.
+- **No surprises.** Opening the app never connects to a cluster, triggers an SSO prompt or
+  calls a cloud API on its own.
+- **Your data stays yours.** KubeRoot never sends kubeconfigs, credentials or cluster data to
+  any third-party service. Credentials are used only to talk to the clusters you choose.
+- **Fast on big clusters.** Resources are watched only while you look at them, and updates are
+  batched, so tables with thousands of rows stay responsive.
+- **Designed in the open.** Significant features start as public design proposals.
+
+## How it's built
+
+The core is written in **Go** using
+[client-go](https://github.com/kubernetes/client-go), the same library `kubectl` uses. The UI
+is written in **Svelte** and **TypeScript** and rendered in the operating system's own webview
+through [Wails](https://wails.io), so each platform gets a single small native binary instead
+of a bundled browser. See [Architecture](/docs/contributing/architecture/) for more.
+
+## Roadmap to v0.1
+
+| Milestone | Scope | Status |
+|-----------|-------|--------|
+| M0 | Project foundation: scaffold, CI, governance | Done |
+| M1 | Clusters: kubeconfig discovery, context switching, health | Done |
+| M2 | Resource browsing: live tables, CRDs, describe/YAML view, events | Done |
+| M3 | Logs: streaming, follow, search, download | In progress |
+| M4 | Basic actions: delete, scale, rollout restart (RBAC-aware) | Planned |
+| M5 | Release v0.1.0: signed installers for all platforms | Planned |
+
+**After v0.1:** YAML edit and apply, exec terminal, port-forward, multi-cluster views, metrics
+and Helm.
+
+Designs for upcoming features live in
+[docs/proposals](https://github.com/bhatnagar-afk-dev/kuberoot/tree/main/docs/proposals).
+
+## Governance
+
+KubeRoot follows a maintainer-led model. Maintainers triage issues, review and merge pull
+requests, approve design proposals and cut releases. Day-to-day changes are decided in pull
+request review. Significant changes go through a design proposal that stays open for comment
+for at least five days. Read the full
+[governance document](https://github.com/bhatnagar-afk-dev/kuberoot/blob/main/GOVERNANCE.md).
+
+| Maintainer | GitHub | Role |
+|------------|--------|------|
+| Kushagra Bhatnagar | [@bhatnagar-afk](https://github.com/bhatnagar-afk) | Lead maintainer |
+
+## Get involved
+
+- **Use it and report problems:**
+  [open an issue](https://github.com/bhatnagar-afk-dev/kuberoot/issues/new/choose).
+- **Contribute code or docs:** start with the
+  [contributing guide](/docs/contributing/development/).
+- **Report a security issue privately** through
+  [GitHub's private vulnerability reporting](https://github.com/bhatnagar-afk-dev/kuberoot/security/advisories/new).
+  Please don't open a public issue.
+
+Everyone taking part is expected to follow the
+[Code of Conduct](https://github.com/bhatnagar-afk-dev/kuberoot/blob/main/CODE_OF_CONDUCT.md).

@@ -1,0 +1,34 @@
+---
+title: Introduction
+description: What KubeRoot is, what it can do today, and where to start.
+---
+
+import { LinkCard, CardGrid, Aside } from '@astrojs/starlight/components';
+
+KubeRoot is an open-source desktop client for Kubernetes. It finds the kubeconfig files on
+your machine, connects to the clusters you choose, and shows their resources in live tables,
+with `kubectl describe` output, YAML and events one click away.
+
+<Aside type="caution" title="Early development">
+KubeRoot is pre-v0.1. Features and screens described here can still change between versions.
+</Aside>
+
+## What works today
+
+| Area | What you can do |
+|------|-----------------|
+| **Clusters** | Automatic kubeconfig discovery, extra files and folders, up to 5 connected contexts at once, live health with readable errors, automatic reload when kubeconfigs change on disk |
+| **Resources** | A navigation tree of every resource type the cluster serves (including CRDs), live tables with `kubectl get` columns, multi-namespace filter, text filter and sorting |
+| **Details** | Describe, YAML (with Secret masking), Events, and a Pods tab for workloads and Services |
+
+Logs, basic actions (delete, scale, rollout restart) and signed installers are next on the
+[roadmap](/about/#roadmap-to-v01).
+
+## Where to start
+
+<CardGrid>
+  <LinkCard title="Installation" href="/docs/getting-started/installation/" description="System requirements, downloads and building from source." />
+  <LinkCard title="Quick start" href="/docs/getting-started/quick-start/" description="Connect a cluster and browse it in a few minutes." />
+  <LinkCard title="Connecting to clusters" href="/docs/guides/connecting-to-clusters/" description="Kubeconfig sources, connection status and health." />
+  <LinkCard title="Troubleshooting" href="/docs/troubleshooting/" description="What each connection error means and how to fix it." />
+</CardGrid>
